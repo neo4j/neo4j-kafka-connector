@@ -56,7 +56,6 @@ files:
     - pattern: packaging/target/neo4j-kafka-connect-neo4j-*.jar
     - pattern: packaging/target/neo4j-kafka-connect-neo4j-*.zip
     - pattern: packaging/target/neo4j-kafka-connect-neo4j-*-sbom-cyclonedx.json
-    - pattern: packaging/target/neo4j-kafka-connect-neo4j-*-sbom-cyclonedx.xml
 
 hooks:
   script:
