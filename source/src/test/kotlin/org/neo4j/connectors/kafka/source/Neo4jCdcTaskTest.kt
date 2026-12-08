@@ -94,7 +94,11 @@ class Neo4jCdcTaskTest {
   fun after() {
     if (this::db.isInitialized) driver.dropDatabase(db)
     if (this::session.isInitialized) session.close()
-    if (this::task.isInitialized) runCatching { task.stop() }
+    if (this::task.isInitialized) {
+      try {
+        task.stop()
+      } catch (_: Exception) {}
+    }
   }
 
   @BeforeEach
