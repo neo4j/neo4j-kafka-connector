@@ -24,23 +24,31 @@ sha256() {
 
 BASE_URL="https://github.com/neo4j/neo4j-kafka-connector/releases/download/${VERSION}"
 
-echo "Downloading ${NAME}.{jar,zip} and checksums from GitHub release ${VERSION}"
-for ext in jar jar.sha256 zip zip.sha256; do
+FILES=(
+  "${NAME}.jar" "${NAME}.jar.sha256"
+  "${NAME}.zip" "${NAME}.zip.sha256"
+  "${NAME}-sbom-cyclonedx.json" "${NAME}-sbom-cyclonedx.json.sha256"
+  "${NAME}-sbom-cyclonedx.xml" "${NAME}-sbom-cyclonedx.xml.sha256"
+)
+
+echo "Downloading release files from GitHub release ${VERSION}"
+for f in "${FILES[@]}"; do
   curl --fail --silent --show-error --location --retry 3 \
-    --output "$WORKDIR/${NAME}.${ext}" "${BASE_URL}/${NAME}.${ext}"
+    --output "$WORKDIR/$f" "${BASE_URL}/$f"
 done
 
-for f in "$WORKDIR/${NAME}.jar" "$WORKDIR/${NAME}.zip"; do
-  expected=$(cut -d' ' -f1 "$f.sha256")
-  actual=$(sha256 "$f")
+for f in "${FILES[@]}"; do
+  [[ "$f" == *.sha256 ]] && continue
+  expected=$(cut -d' ' -f1 "$WORKDIR/$f.sha256")
+  actual=$(sha256 "$WORKDIR/$f")
   if [ "$expected" != "$actual" ]; then
     echo "CHECKSUM MISMATCH: $f (expected $expected, got $actual)" >&2
     exit 1
   fi
-  echo "checksum ok: $(basename "$f")"
+  echo "checksum ok: $f"
 done
 
-for f in "$WORKDIR/${NAME}".*; do
+for f in "${FILES[@]}"; do
   echo "Uploading $(basename "$f") to ${BUCKET} (acl: ${ACL})"
-  aws s3 cp "$f" "$BUCKET" --acl "$ACL" $AWS_EXTRA_ARGS
+  aws s3 cp "$WORKDIR/$f" "$BUCKET" --acl "$ACL" $AWS_EXTRA_ARGS
 done
