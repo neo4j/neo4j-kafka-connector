@@ -180,13 +180,13 @@ importers:
         version: 21.2.4(typescript@7.0.2)
       danger:
         specifier: ^14.1.0
-        version: 14.1.0(supports-color@10.2.2)(undici@7.30.2)
+        version: 14.1.0(supports-color@10.2.2)(undici@7.30.5)
       husky:
         specifier: ^9.1.7
         version: 9.1.7
       undici:
-        specifier: ^7.30.2
-        version: 7.30.2
+        specifier: ^7.30.5
+        version: 7.30.5
 
 packages:
 
@@ -898,8 +898,8 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  undici@7.30.2:
-    resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
     engines: {node: '>=20.18.1'}
 
   universal-user-agent@6.0.1:
@@ -1289,7 +1289,7 @@ snapshots:
     optionalDependencies:
       typescript: 7.0.2
 
-  danger@14.1.0(supports-color@10.2.2)(undici@7.30.2):
+  danger@14.1.0(supports-color@10.2.2)(undici@7.30.5):
     dependencies:
       '@gitbeaker/rest': 38.12.1
       '@octokit/rest': 20.1.2
@@ -1321,7 +1321,7 @@ snapshots:
       require-from-string: 2.0.2
       supports-hyperlinks: 4.5.0
     optionalDependencies:
-      undici: 7.30.2
+      undici: 7.30.5
     transitivePeerDependencies:
       - supports-color
 
@@ -1612,7 +1612,7 @@ snapshots:
       '@typescript/typescript-win32-x64': 7.0.2
     optional: true
 
-  undici@7.30.2: {}
+  undici@7.30.5: {}
 
   universal-user-agent@6.0.1: {}
 
