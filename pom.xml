@@ -86,7 +86,7 @@
         <neo4j-java-driver.version>6.5.0</neo4j-java-driver.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- to match what is shipped with the Kafka Connect version used in our integration test environment -->
-        <protobuf.version>4.36.2</protobuf.version>
+        <protobuf.version>4.37.0</protobuf.version>
         <reactivestreams.version>1.0.4</reactivestreams.version>
         <reactor.version>2026.0.0</reactor.version>
         <slf4j.version>1.7.36</slf4j.version>
