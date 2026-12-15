@@ -33,6 +33,9 @@ val MAVEN_DEFAULT_ARGS = buildString {
   append(
       "-Dmaven.wagon.http.retryHandler.nonRetryableClasses=java.io.InterruptedIOException,java.net.UnknownHostException,java.net.ConnectException ")
 }
+
+val MAVEN_VERSION = MavenBuildStep.MavenVersion.Bundled_3_9()
+
 const val DEFAULT_BRANCH = "5.0"
 
 const val FULL_GITHUB_REPOSITORY = "$GITHUB_OWNER/$GITHUB_REPOSITORY"
@@ -182,6 +185,7 @@ fun BuildSteps.commonMaven(
   val maven =
       this.maven {
         localRepoScope = MavenBuildStep.RepositoryScope.MAVEN_DEFAULT
+        mavenVersion = MAVEN_VERSION
 
         dockerImagePlatform = MavenBuildStep.ImagePlatform.Linux
         dockerImage = javaVersion.dockerImage
