@@ -53,7 +53,7 @@
         <cyclonedx-maven-plugin.version>2.9.3</cyclonedx-maven-plugin.version>
         <hamcrest.version>3.0</hamcrest.version>
         <jackson.version>2.23.0</jackson.version>
-        <jackson3.version>3.3.0</jackson3.version>
+        <jackson3.version>3.3.1</jackson3.version>
         <java.version>17</java.version>
         <joda-time.version>2.15.1</joda-time.version>
         <jspecify.version>1.0.1</jspecify.version>
