@@ -9,6 +9,3 @@ trustPolicyExclude:
 
 allowBuilds:
   core-js: false
-
-overrides:
-  fast-uri: "3.1.9"
